@@ -185,10 +185,11 @@ def _gold(args: argparse.Namespace) -> int:
 def _run(args: argparse.Namespace) -> int:
     from mender.bench import load_tasks, run
 
+    config = _config(args.config)  # reject an unknown name before loading anything
     tasks = load_tasks(_scored_ids())[: args.limit]
     name = run_name(args.model, args.config)
     completed, stopped = run(
-        tasks, _model(args.model, args.min_interval), _config(args.config),
+        tasks, _model(args.model, args.min_interval), config,
         args.model.split(":", 1)[-1], Path("runs") / name,
     )  # fmt: skip
     print(f"{completed} of {len(tasks)} tasks done in runs/{name}")
