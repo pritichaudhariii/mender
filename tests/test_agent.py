@@ -156,3 +156,10 @@ def test_elide_shortens_old_results_only() -> None:
     assert elide(messages, 5) == messages
     assert estimate_tokens(messages) == 2001
     assert estimate_tokens(out) < estimate_tokens(messages)
+
+
+def test_deleting_a_file_is_not_a_compile_error(repo: LocalSandbox) -> None:
+    repo.write("stats/old.py", "x = 1\n")
+    assert repo.run("git add -A && git commit -q -m more").ok
+    assert repo.run("rm stats/old.py && echo 'y = 2' >> stats/core.py").ok
+    assert check_submission(repo) == ""

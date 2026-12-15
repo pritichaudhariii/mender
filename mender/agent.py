@@ -128,7 +128,9 @@ def check_submission(sandbox: Sandbox) -> str:
             "Your changes touch only test files. The hidden tests replace them; the fix has "
             "to be in the source."
         )
-    python = [p for p in changed if p.endswith(".py")]
+    # A deleted file is a change, but there is nothing left of it to compile.
+    present = sandbox.run("git diff HEAD --name-only --diff-filter=d", 60).output.splitlines()
+    python = [p for p in present if p.endswith(".py")]
     if python:
         quoted = " ".join(f"'{p}'" for p in python)
         compiled = sandbox.run(
