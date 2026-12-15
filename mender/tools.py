@@ -129,7 +129,10 @@ class Toolbox:
         if old == new:
             return "old and new are identical; nothing to change"
         updated = content.replace(old, new, 1)
-        self._sandbox.write(path, updated)
+        try:
+            self._sandbox.write(path, updated)
+        except SandboxError as exc:
+            return f"cannot write {path}: {exc}"
         line = content[: content.index(old)].count("\n") + 1
         last = line + new.count("\n")
         return f"edited {path}\n" + self.view(path, max(1, line - 3), last + 3)

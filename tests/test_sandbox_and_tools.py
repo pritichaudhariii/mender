@@ -107,6 +107,8 @@ def test_docker_sandbox_is_isolated(tmp_path: Path) -> None:
     with DockerSandbox("python:3.12", workdir="/workspace", memory="512m", pids=64) as sandbox:
         sandbox.copy_in(tmp_path)
         assert sandbox.read("hello.txt") == "from the host"
+        sandbox.write("hello.txt", "changed in the container")  # copied files are writable
+        assert sandbox.read("hello.txt") == "changed in the container"
         sandbox.write("sub/dir/file with space.txt", "x'y\"z\n$HOME")
         assert sandbox.read("sub/dir/file with space.txt") == "x'y\"z\n$HOME"
         assert sandbox.run("pwd").output.strip() == "/workspace"

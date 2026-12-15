@@ -125,6 +125,16 @@ class DockerSandbox:
         )
         if done.returncode != 0:
             raise SandboxError(_decode(done.stderr).strip())
+        # The copy keeps the host user's ownership, and the container's root has no
+        # capability to write to another user's files. Hand them to root, from outside
+        # the container's own limits.
+        owned = subprocess.run(
+            ["docker", "exec", "--privileged", "--user", "0", self.name,
+             "chown", "-R", "0:0", self.workdir],
+            capture_output=True,
+        )  # fmt: skip
+        if owned.returncode != 0:
+            raise SandboxError(_decode(owned.stderr).strip())
 
     def close(self) -> None:
         subprocess.run(["docker", "kill", self.name], capture_output=True)
