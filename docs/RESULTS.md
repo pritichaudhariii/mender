@@ -15,6 +15,7 @@ Produced by `mender bench run`, `mender bench score` and `mender report`. Patche
 |---|---|---|---|---|---|---|
 | gemini-3.5-flash-lite | full | 29 | **14 (48%)** | 23.4 | 130,062 | 1.8 |
 | gemini-3.1-flash-lite | full | 29 | **16 (55%)** | 22.7 | 121,968 | 2.1 |
+| gemini-3.5-flash-lite | bash-only | 29 | **5 (17%)** | 24.4 | 97,971 | 2.6 |
 | gemini-3.5-flash-lite | steps-40 | 29 | **20 (69%)** | 32.3 | 202,123 | 2.9 |
 
 ## Where runs stop
@@ -25,6 +26,7 @@ Each column is a stage on the way to a correct fix; a task counted in one column
 |---|---|---|---|---|---|
 | gemini-3.5-flash-lite | full | 17/29 | 17/29 | 14/29 | 14/29 |
 | gemini-3.1-flash-lite | full | 25/29 | 25/29 | 17/29 | 16/29 |
+| gemini-3.5-flash-lite | bash-only | 5/29 | 5/29 | 5/29 | 5/29 |
 | gemini-3.5-flash-lite | steps-40 | 24/29 | 24/29 | 20/29 | 20/29 |
 
 ## How runs end
@@ -33,40 +35,41 @@ Each column is a stage on the way to a correct fix; a task counted in one column
 |---|---|---|---|---|
 | gemini-3.5-flash-lite | full | 10 | 19 | 0 |
 | gemini-3.1-flash-lite | full | 19 | 10 | 2 |
+| gemini-3.5-flash-lite | bash-only | 5 | 24 | 8 |
 | gemini-3.5-flash-lite | steps-40 | 19 | 10 | 0 |
 
 ## Every task
 
 `R` resolved · `t` made the failing tests pass but broke others · `f` changed the right file · `p` produced a patch · `-` no patch · blank: not run
 
-| Task | gemini-3.5-flash-lite__full | gemini-3.1-flash-lite__full | gemini-3.5-flash-lite__steps-40 |
-|---|---|---|---|
-| django__django-10097 | **R** | **R** | **R** |
-| django__django-10914 | **R** | **R** | **R** |
-| django__django-11951 | **R** | f | **R** |
-| django__django-11964 | - | - | **R** |
-| django__django-12304 | **R** | **R** | **R** |
-| django__django-12308 | f | f | f |
-| django__django-12741 | **R** | **R** | **R** |
-| django__django-13089 | - | **R** | **R** |
-| django__django-14580 | - | f | **R** |
-| django__django-14787 | f | f | **R** |
-| django__django-14999 | - | f | f |
-| django__django-15277 | **R** | **R** | **R** |
-| django__django-15851 | **R** | t | **R** |
-| django__django-16145 | - | **R** | f |
-| django__django-16255 | **R** | **R** | **R** |
-| django__django-16801 | **R** | **R** | **R** |
-| django__django-17029 | **R** | **R** | **R** |
-| django__django-9296 | **R** | **R** | **R** |
-| pylint-dev__pylint-7277 | - | **R** | **R** |
-| pytest-dev__pytest-7432 | **R** | f | **R** |
-| sphinx-doc__sphinx-10449 | - | - | - |
-| sphinx-doc__sphinx-7462 | f | f | f |
-| sphinx-doc__sphinx-9258 | - | f | **R** |
-| sphinx-doc__sphinx-9367 | **R** | **R** | **R** |
-| sphinx-doc__sphinx-9711 | - | - | - |
-| sympy__sympy-15875 | - | **R** | - |
-| sympy__sympy-16766 | **R** | **R** | **R** |
-| sympy__sympy-18189 | - | - | - |
-| sympy__sympy-19495 | - | **R** | - |
+| Task | gemini-3.5-flash-lite__full | gemini-3.1-flash-lite__full | gemini-3.5-flash-lite__bash-only | gemini-3.5-flash-lite__steps-40 |
+|---|---|---|---|---|
+| django__django-10097 | **R** | **R** | - | **R** |
+| django__django-10914 | **R** | **R** | - | **R** |
+| django__django-11951 | **R** | f | **R** | **R** |
+| django__django-11964 | - | - | - | **R** |
+| django__django-12304 | **R** | **R** | - | **R** |
+| django__django-12308 | f | f | - | f |
+| django__django-12741 | **R** | **R** | - | **R** |
+| django__django-13089 | - | **R** | - | **R** |
+| django__django-14580 | - | f | - | **R** |
+| django__django-14787 | f | f | - | **R** |
+| django__django-14999 | - | f | - | f |
+| django__django-15277 | **R** | **R** | **R** | **R** |
+| django__django-15851 | **R** | t | **R** | **R** |
+| django__django-16145 | - | **R** | - | f |
+| django__django-16255 | **R** | **R** | - | **R** |
+| django__django-16801 | **R** | **R** | **R** | **R** |
+| django__django-17029 | **R** | **R** | - | **R** |
+| django__django-9296 | **R** | **R** | **R** | **R** |
+| pylint-dev__pylint-7277 | - | **R** | - | **R** |
+| pytest-dev__pytest-7432 | **R** | f | - | **R** |
+| sphinx-doc__sphinx-10449 | - | - | - | - |
+| sphinx-doc__sphinx-7462 | f | f | - | f |
+| sphinx-doc__sphinx-9258 | - | f | - | **R** |
+| sphinx-doc__sphinx-9367 | **R** | **R** | - | **R** |
+| sphinx-doc__sphinx-9711 | - | - | - | - |
+| sympy__sympy-15875 | - | **R** | - | - |
+| sympy__sympy-16766 | **R** | **R** | - | **R** |
+| sympy__sympy-18189 | - | - | - | - |
+| sympy__sympy-19495 | - | **R** | - | - |
